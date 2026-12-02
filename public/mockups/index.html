@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare six research-informed directions for the Foodnator recipe app.">
+  <title>Foodnator Â· UI concepts</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .concept-intro { max-width: 720px; margin-bottom: 34px; }
+    .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .concept-card { display: flex; min-height: 370px; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: inherit; text-decoration: none; box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
+    .concept-card:hover { transform: translateY(-3px); box-shadow: 0 24px 55px rgba(32,54,41,.13); }
+    .concept-preview { display: grid; min-height: 165px; place-items: center; margin-bottom: 22px; border-radius: 14px; background: linear-gradient(140deg, #dfe9d7, #a9c5a2); font-size: 4.3rem; }
+    .concept-card:nth-child(2) .concept-preview { border-radius: 4px 48px 4px 4px; background: linear-gradient(145deg, #f1e2c8, #d59b62); }
+    .concept-card:nth-child(3) .concept-preview { background: linear-gradient(145deg, #e1ece0, #9fb8a4); }
+    .concept-card:nth-child(4) .concept-preview { background: linear-gradient(145deg, #e7e6d9, #9cb8aa); }
+    .concept-card:nth-child(5) .concept-preview { background: linear-gradient(135deg, #f3ead5, #b9c9ad); }
+    .concept-card p { color: var(--muted); line-height: 1.6; }
+    .concept-card .button { margin-top: auto; align-self: flex-start; }
+    .research-link { margin-top: 25px; }
+    @media (max-width: 800px) { .concept-grid { grid-template-columns: 1fr; } .concept-card { min-height: 0; } .concept-preview { min-height: 125px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Foodnator concepts home"><span class="brand-mark" aria-hidden="true">F</span> Foodnator</a>
+    <nav class="site-nav" aria-label="Concept navigation"><a href="../../">Live app</a><a href="research-notes.md">Research notes</a></nav>
+  </header>
+  <main class="page-shell">
+    <p class="eyebrow">Design exploration Â· 6 directions</p>
+    <div class="concept-intro">
+      <h1>Good dinner, less deciding.</h1>
+      <p class="lede">Six ways to help someone go from â€œwhat should I cook?â€ to a recipe they can actually make. Each concept uses the same local sample recipes so you can compare the experience, not the data.</p>
+    </div>
+    <section class="concept-grid" aria-label="Foodnator design concepts">
+      <a class="concept-card" href="quick-pick.html">
+        <div class="concept-preview" aria-hidden="true">ðŸ‹</div>
+        <p class="eyebrow">Fast decision path</p>
+        <h2>Quick Pick</h2>
+        <p>One category choice, one clear action, then a focused dinner card and shopping list.</p>
+        <span class="button">Explore Quick Pick <span aria-hidden="true">â†’</span></span>
+      </a>
+      <a class="concept-card" href="recipe-journal.html">
+        <div class="concept-preview" aria-hidden="true">ðŸ…</div>
+        <p class="eyebrow">Editorial discovery</p>
+        <h2>Recipe Journal</h2>
+        <p>A magazine-like recipe feature that makes the dish feel inviting before asking for action.</p>
+        <span class="button">Explore Recipe Journal <span aria-hidden="true">â†’</span></span>
+      </a>
+      <a class="concept-card" href="kitchen-board.html">
+        <div class="concept-preview" aria-hidden="true">ðŸ¥¬</div>
+        <p class="eyebrow">Cook and shop</p>
+        <h2>Kitchen Board</h2>
+        <p>A practical cooking workspace that keeps ingredient checks and the next step close together.</p>
+        <span class="button">Explore Kitchen Board <span aria-hidden="true">â†’</span></span>
+      </a>
+      <a class="concept-card" href="nielsen-flow.html">
+        <div class="concept-preview" aria-hidden="true">âœ“</div>
+        <p class="eyebrow">Usability-led flow</p>
+        <h2>Clear Path</h2>
+        <p>One calm, recoverable path with visible feedback, familiar language, and control at every step.</p>
+        <span class="button">Explore Clear Path <span aria-hidden="true">â†’</span></span>
+      </a>
+      <a class="concept-card" href="open-table.html">
+        <div class="concept-preview" aria-hidden="true">â—¯</div>
+        <p class="eyebrow">Whitespace & hierarchy</p>
+        <h2>Open Table</h2>
+        <p>Intentional spacing and a clear visual path keep the recipe, pantry check, and next action easy to scan.</p>
+        <span class="button">Explore Open Table <span aria-hidden="true">â†’</span></span>
+      </a>
+      <a class="concept-card" href="open-table-sections.html">
+        <div class="concept-preview" aria-hidden="true">Aa</div>
+        <p class="eyebrow">Descriptive headings</p>
+        <h2>Open Table - Clear Sections</h2>
+        <p>Removes the small 1/2/3 labels and uses descriptive headings for a calmer, more coherent content hierarchy.</p>
+        <span class="button">Explore Clear Sections <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </section>
+    <p class="research-link">See the <a href="research-notes.md">short research note</a> for the principles behind these choices.</p>
+    <footer class="page-footer">Concepts only Â· Interactions use sample data and never send a shopping list.</footer>
+  </main>
+</body>
+</html>

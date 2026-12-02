@@ -1,5 +1,4 @@
 ﻿import { useState } from 'react';
-import { CategorySelector } from './components/CategorySelector';
 import { RecipeGenerator } from './components/RecipeGenerator';
 import type { Ingredient } from './types';
 import './App.css';
@@ -10,23 +9,24 @@ function App() {
   const [shoppingList, setShoppingList] = useState<Ingredient[]>([]);
 
   return (
-    <main>
-      <h1>Foodnator</h1>
-      <CategorySelector
-        selected={selected}
-        onCategoryChange={setSelected}
-      />
-
-      {selected && (
+    <div className="app-shell">
+      <header className="site-header">
+        <a className="brand" href="/" aria-label="Foodnator home">
+          <span className="brand-mark" aria-hidden="true">F</span>
+          Foodnator
+        </a>
+      </header>
+      <main className="page-shell">
         <RecipeGenerator
           selected={selected}
+          onCategoryChange={setSelected}
           ingredients={ingredients}
           setIngredients={setIngredients}
           shoppingList={shoppingList}
           setShoppingList={setShoppingList}
         />
-      )}
-    </main>
+      </main>
+    </div>
   );
 }
 

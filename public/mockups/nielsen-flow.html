@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Nielsen-informed Foodnator recipe flow with clear status, user control, and recoverable errors.">
+  <title>Clear Path · Foodnator concepts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Foodnator concepts home"><span class="brand-mark" aria-hidden="true">F</span> Foodnator</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">All concepts</a><a href="research-notes.md">Research notes</a></nav>
+  </header>
+  <main class="page-shell nielsen-page" data-foodnator data-variant="clear-path" data-generate-label="Try another recipe">
+    <p class="mockup-label">Concept · Clear Path · Usability-led</p>
+    <div class="nielsen-heading">
+      <div>
+        <p class="eyebrow">A simple dinner plan</p>
+        <h1 id="page-title">Dinner, without the guesswork.</h1>
+        <p class="lede">Choose a kind of meal, check what is already in your kitchen, and make a list of the rest. You can change your choice at any time.</p>
+      </div>
+      <aside class="nielsen-help" aria-label="Helpful tip">
+        <span aria-hidden="true">?</span>
+        <p><strong>Not sure?</strong> Leave “Any category” selected and we’ll choose a recipe for you.</p>
+      </aside>
+    </div>
+
+    <section class="nielsen-controls" aria-label="Choose a recipe">
+      <div class="field-wrap">
+        <label class="field-label" for="clear-category">What sounds good?</label>
+        <select class="select" id="clear-category" data-category aria-describedby="category-hint">
+          <option value="">Any category</option>
+          <option value="Chicken" selected>Chicken</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Seafood">Seafood</option>
+        </select>
+        <p class="field-hint" id="category-hint">You can pick something different later.</p>
+      </div>
+      <div class="nielsen-actions">
+        <button class="button" type="button" data-generate>Try another recipe</button>
+        <details class="preview-tools">
+          <summary>Preview an error state</summary>
+          <button class="button button-secondary" type="button" data-preview-error>Show a connection problem</button>
+        </details>
+      </div>
+    </section>
+
+    <p class="notice nielsen-status" data-status role="status" aria-live="polite">A chicken recipe is ready. Check what you have, then make a list of what is missing.</p>
+
+    <section class="nielsen-recipe" aria-labelledby="recipe-title">
+      <div class="nielsen-recipe-heading">
+        <div>
+          <p class="eyebrow">Your recipe</p>
+          <h2 id="recipe-title" data-title tabindex="-1">Lemon herb chicken with warm greens</h2>
+          <p class="nielsen-description" data-description>A bright, one-pan dinner with crisp-edged potatoes, tender chicken and a little lemon to finish.</p>
+        </div>
+        <div class="meta-row" aria-label="Recipe details">
+          <span class="meta-pill" data-recipe-category>Chicken</span>
+          <span class="meta-pill" data-time>35 min</span>
+          <span class="meta-pill" data-servings>Serves 2</span>
+          <span class="meta-pill" data-level>Easy</span>
+        </div>
+      </div>
+
+      <div class="nielsen-columns">
+        <section class="nielsen-method" aria-labelledby="method-heading">
+          <h3 id="method-heading">How to make it</h3>
+          <ol class="step-list" data-steps>
+            <li>Heat the oven to 220°C. Toss potatoes with olive oil, salt and pepper; roast for 15 minutes.</li>
+            <li>Add seasoned chicken and thyme to the pan. Roast until the chicken is cooked through, about 18 minutes.</li>
+            <li>Stir the green beans through for the final 8 minutes. Finish with lemon zest and juice.</li>
+          </ol>
+        </section>
+
+        <aside class="nielsen-pantry" aria-labelledby="pantry-heading">
+          <p class="eyebrow">Your kitchen</p>
+          <h3 id="pantry-heading">What do you already have?</h3>
+          <p class="pantry-hint">Select the ingredients you have. We’ll only add the rest to your list.</p>
+          <ul class="check-list" data-ingredients></ul>
+          <button class="button button-secondary nielsen-list-button" type="button" data-shopping-button>Make my shopping list</button>
+          <section class="shopping-panel" data-shopping-panel aria-labelledby="clear-list-heading" hidden>
+            <p class="eyebrow">Ready for the shop</p>
+            <h3 id="clear-list-heading">Still to pick up</h3>
+            <p class="shopping-empty" data-shopping-empty hidden>You already have everything. Time to cook.</p>
+            <ul data-shopping-list></ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="page-footer">Sample recipe data · This preview keeps your choices on this page and never sends a shopping list. <a href="index.html">Compare another concept</a></footer>
+  </main>
+  <script src="mockups.js" defer></script>
+</body>
+</html>

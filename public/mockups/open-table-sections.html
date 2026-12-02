@@ -1,0 +1,110 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Foodnator concept using descriptive section headings instead of small task numbers.">
+  <title>Open Table Â· Clear Sections</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .open-table-picker-copy h1 { margin: 0 0 7px; font-size: clamp(1.65rem, 2.8vw, 2.15rem); line-height: 1.1; letter-spacing: -.04em; }
+    .open-table-copy h2[data-title] { margin-bottom: 12px; font-size: clamp(2.15rem, 4vw, 3.2rem); line-height: 1.02; letter-spacing: -.055em; }
+    .open-table-method h2, .open-table-pantry h2 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Foodnator concepts home"><span class="brand-mark" aria-hidden="true">F</span> Foodnator</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">All concepts</a><a href="research-notes.md">Research notes</a></nav>
+  </header>
+  <main class="page-shell open-table-page" data-foodnator data-variant="open-table-sections" data-generate-label="Try another recipe">
+    <p class="mockup-label">Concept Â· Open Table Â· Clear section hierarchy</p>
+
+    <section class="open-table-toolbar" aria-labelledby="open-picker-title">
+      <div class="open-table-picker-copy">
+        <p class="eyebrow">Choose a category</p>
+        <h1 id="open-picker-title">What would you like to cook?</h1>
+        <p class="open-table-picker-hint">Choose a meal category to get a recipe suggestion.</p>
+      </div>
+      <div class="open-table-picker-controls">
+        <div class="field-wrap">
+        <label class="field-label" for="open-category">Meal category</label>
+        <select class="select" id="open-category" data-category aria-describedby="open-category-hint">
+          <option value="">Any category</option>
+          <option value="Chicken" selected>Chicken</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Seafood">Seafood</option>
+        </select>
+        <p class="field-hint" id="open-category-hint">You can change this anytime.</p>
+        </div>
+        <div class="open-table-actions">
+          <button class="button button-secondary open-table-retry" type="button" data-generate>Try another recipe</button>
+          <details class="preview-tools">
+            <summary>Preview an error state</summary>
+            <button class="button button-secondary" type="button" data-preview-error>Show a connection problem</button>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <p class="notice open-table-status" data-status role="status" aria-live="polite">Recipe ready Â· Chicken. Next, check what you have and build your list.</p>
+
+    <article class="open-table-recipe" aria-labelledby="open-recipe-title">
+      <div class="open-table-hero">
+        <div class="open-table-illustration" role="img" aria-label="A warm one-pan chicken dinner with green vegetables">
+          <span>Tonightâ€™s table</span>
+        </div>
+        <div class="open-table-copy">
+          <p class="eyebrow"><span>Recipe Â· </span><span data-recipe-category>Chicken</span></p>
+          <h2 id="open-recipe-title" data-title tabindex="-1">Lemon herb chicken with warm greens</h2>
+          <p class="open-table-description" data-description>A bright, one-pan dinner with crisp-edged potatoes, tender chicken and a little lemon to finish.</p>
+          <div class="meta-row" aria-label="Recipe details">
+            <span class="meta-pill" data-time>35 min</span>
+            <span class="meta-pill" data-servings>Serves 2</span>
+            <span class="meta-pill" data-level>Easy</span>
+          </div>
+          <p class="open-table-next">Check ingredients you already have, then make a list of what is missing.</p>
+        </div>
+      </div>
+
+      <div class="open-table-layout">
+        <div class="open-table-main">
+          <section class="open-table-method" aria-labelledby="open-method-title">
+            <p class="eyebrow">Cooking method</p>
+            <h2 id="open-method-title">How to make it</h2>
+            <ol class="step-list" data-steps>
+              <li>Heat the oven to 220Â°C. Toss potatoes with olive oil, salt and pepper; roast for 15 minutes.</li>
+              <li>Add seasoned chicken and thyme to the pan. Roast until the chicken is cooked through, about 18 minutes.</li>
+              <li>Stir the green beans through for the final 8 minutes. Finish with lemon zest and juice.</li>
+            </ol>
+          </section>
+
+        </div>
+
+        <aside class="open-table-sidebar" aria-label="Shopping list and recipe actions">
+          <section class="open-table-pantry" aria-labelledby="open-pantry-title">
+            <p class="eyebrow">Pantry check</p>
+            <h2 id="open-pantry-title">What do you already have?</h2>
+            <p class="open-table-section-hint">Select what you already have. The list includes what is missing.</p>
+            <ul class="check-list" data-ingredients></ul>
+          </section>
+          <div class="open-table-sidebar-heading">
+            <p class="eyebrow">Your list</p>
+            <h2>Shopping list</h2>
+            <p>Check what you have in the recipe first. The list includes what is missing.</p>
+          </div>
+          <button class="button open-table-list-action" type="button" data-shopping-button>Make a list of missing ingredients</button>
+          <section class="shopping-panel" data-shopping-panel aria-labelledby="open-list-title" hidden>
+            <p class="eyebrow">Ready for the shop</p>
+            <h3 id="open-list-title">Still to pick up</h3>
+            <p class="shopping-empty" data-shopping-empty hidden>You already have everything. Time to cook.</p>
+            <ul data-shopping-list></ul>
+          </section>
+        </aside>
+      </div>
+    </article>
+    <footer class="page-footer">Sample recipe data Â· Descriptive section labels replace the tiny 1/2/3 markers; cooking instructions remain a numbered list. <a href="index.html">Compare another concept</a></footer>
+  </main>
+  <script src="mockups.js" defer></script>
+</body>
+</html>

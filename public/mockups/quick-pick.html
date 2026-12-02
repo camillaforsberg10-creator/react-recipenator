@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quick Pick concept for choosing a recipe and building a shopping list.">
+  <title>Quick Pick · Foodnator concepts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">F</span> Foodnator</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">All concepts</a><a href="research-notes.md">Research notes</a></nav>
+  </header>
+  <main class="page-shell" data-foodnator data-variant="quick" data-generate-label="Surprise me">
+    <span class="mockup-label">Concept · Quick Pick</span>
+    <section class="quick-hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A good dinner starts here</p>
+        <h1 id="page-title">What sounds good tonight?</h1>
+        <p class="lede">Pick a kind of meal. We’ll find one simple recipe so you can get on with your evening.</p>
+        <div class="quick-chooser">
+          <div>
+            <label class="field-label" for="quick-category">Choose a category</label>
+            <select class="select" id="quick-category" data-category>
+              <option value="">Anything goes</option>
+              <option>Chicken</option><option>Vegetarian</option><option>Seafood</option>
+            </select>
+          </div>
+          <button class="button" type="button" data-generate>Surprise me <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="notice" data-status role="status" aria-live="polite">Choose a category or let us pick for you.</p>
+      </div>
+      <div class="quick-doodle" aria-hidden="true">🍋</div>
+    </section>
+
+    <section class="quick-result" aria-labelledby="recipe-title">
+      <div class="section-heading">
+        <h2>Tonight’s pick</h2>
+        <button class="button button-quiet" type="button" data-preview-error>Preview connection error</button>
+      </div>
+      <div class="recipe-layout">
+        <div>
+          <div class="recipe-visual" role="img" aria-label="Illustration of a warm dinner in a pan"></div>
+          <div class="recipe-copy">
+            <p class="eyebrow" data-recipe-category>Chicken</p>
+            <h2 id="recipe-title" data-title tabindex="-1">Lemon herb chicken with warm greens</h2>
+            <p data-description>A bright, one-pan dinner with crisp-edged potatoes, tender chicken and a little lemon to finish.</p>
+            <div class="meta-row"><span class="meta-pill" data-time>35 min</span><span class="meta-pill" data-servings>Serves 2</span><span class="meta-pill" data-level>Easy</span></div>
+          </div>
+          <div class="quick-steps recipe-copy">
+            <h3>How to make it</h3>
+            <ol class="step-list" data-steps>
+              <li>Heat the oven to 220°C. Toss potatoes with olive oil, salt and pepper; roast for 15 minutes.</li>
+              <li>Add seasoned chicken and thyme to the pan. Roast until cooked through, about 18 minutes.</li>
+              <li>Stir green beans through for the final 8 minutes. Finish with lemon zest and juice.</li>
+            </ol>
+          </div>
+        </div>
+        <aside class="surface recipe-copy" aria-labelledby="ingredients-heading">
+          <p class="eyebrow">Your kitchen check</p>
+          <h3 id="ingredients-heading">What do you already have?</h3>
+          <p>Tick what’s in your fridge. We’ll make a list of the rest.</p>
+          <ul class="check-list" data-ingredients></ul>
+          <button class="button button-secondary" type="button" data-shopping-button>Make my shopping list</button>
+          <section class="shopping-panel" data-shopping-panel aria-labelledby="quick-list-heading" hidden>
+            <h3 id="quick-list-heading">Still to pick up</h3>
+            <p class="shopping-empty" data-shopping-empty hidden>You have everything. Dinner is on.</p>
+            <ul data-shopping-list></ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <footer class="page-footer">Sample recipe data · No list is sent or saved. <a href="index.html">Compare another concept</a></footer>
+  </main>
+  <script src="mockups.js" defer></script>
+</body>
+</html>

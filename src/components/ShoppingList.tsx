@@ -4,68 +4,45 @@ import './ShoppingList.css';
 
 interface ShoppingListProps {
   shoppingList: Ingredient[];
-  email: string;
-  emailVisited: boolean;
-  emailValid: boolean;
-  disabled: boolean;
-  onEmailChange: (email: string) => void;
-  onEmailBlur: () => void;
-  onSend: () => void;
   onGenerate: () => void;
   showShoppingList: boolean;
 }
 
 export const ShoppingList: React.FC<ShoppingListProps> = ({
   shoppingList,
-  email,
-  emailVisited,
-  emailValid,
-  disabled,
-  onEmailChange,
-  onEmailBlur,
-  onSend,
   onGenerate,
   showShoppingList,
 }) => {
-  const errMessage = 'Kaikki kentät ovat pakollisia';
-
-  if (!showShoppingList) {
-    return (
-      <div id="shoppinglist">
-        <button id="generoilista" onClick={onGenerate}>
-          Generate shoppinglist
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <div id="shoppinglist">
-      <button id="generoilista" onClick={onGenerate}>
-        Generate shoppinglist
+    <div className="shopping-list">
+      <button
+        id="generoilista"
+        className="button shopping-list-action"
+        type="button"
+        onClick={onGenerate}
+      >
+        {showShoppingList ? 'Update shopping list' : 'Make shopping list'}
       </button>
-      {shoppingList.length > 0 && (
-        <>
-          {shoppingList.map((product) => (
-            <p key={product.name} id="lista">
-              {product.name} {product.amount}
-            </p>
-          ))}
-          <input
-            name="text1"
-            value={email}
-            type="text"
-            onBlur={onEmailBlur}
-            onChange={(e) => onEmailChange(e.target.value)}
-            placeholder="Enter your email"
-          />
-          {emailVisited && !emailValid && (
-            <p className="error-alert">{errMessage}</p>
+
+      {showShoppingList && (
+        <section className="shopping-list-panel" aria-labelledby="shopping-list-title">
+          <h3 id="shopping-list-title">Items to buy</h3>
+          {shoppingList.length > 0 ? (
+            <>
+              <ul className="shopping-list-items">
+                {shoppingList.map((product) => (
+                  <li key={`${product.name}-${product.amount}`}>
+                    <span>{product.name}</span>
+                    {product.amount && <span className="ingredient-amount">{product.amount}</span>}
+                  </li>
+                ))}
+              </ul>
+              <p className="shopping-list-note">Email sharing is unavailable in this demo. You can copy the list.</p>
+            </>
+          ) : (
+            <p className="shopping-list-empty">You already have everything you need. Time to cook.</p>
           )}
-          <button disabled={disabled} onClick={onSend}>
-            Send shoppinglist
-          </button>
-        </>
+        </section>
       )}
     </div>
   );

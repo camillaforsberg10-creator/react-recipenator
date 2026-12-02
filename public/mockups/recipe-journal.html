@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recipe Journal concept for discovering a comforting meal and its cooking steps.">
+  <title>Recipe Journal · Foodnator concepts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">F</span> Foodnator</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">All concepts</a><a href="research-notes.md">Research notes</a></nav>
+  </header>
+  <main class="page-shell" data-foodnator data-variant="journal" data-generate-label="Find another recipe">
+    <span class="mockup-label">Concept · Recipe Journal</span>
+    <div class="editorial-head">
+      <div>
+        <p class="eyebrow">A little inspiration for dinner</p>
+        <h1 id="page-title">Something lovely is simmering.</h1>
+      </div>
+      <p class="editorial-kicker">A small collection of comforting recipes, picked to make tonight feel easy.</p>
+    </div>
+    <div class="editorial-bar" aria-label="Recipe discovery controls">
+      <div class="field-wrap">
+        <label class="field-label" for="journal-category">I’m in the mood for</label>
+        <select class="select" id="journal-category" data-category>
+          <option value="">Anything</option><option>Chicken</option><option>Vegetarian</option><option>Seafood</option>
+        </select>
+      </div>
+      <span class="notice" data-status role="status" aria-live="polite">A fresh idea, whenever you want one.</span>
+      <button class="button" type="button" data-generate>Find a recipe <span aria-hidden="true">↗</span></button>
+    </div>
+    <article aria-labelledby="recipe-title">
+      <div class="editorial-recipe">
+        <div class="recipe-visual" role="img" aria-label="Illustration of lemon herb chicken with warm greens"></div>
+        <div class="editorial-copy">
+          <p class="eyebrow"><span data-recipe-category>Chicken</span> · Dinner for the season</p>
+          <h2 id="recipe-title" data-title tabindex="-1">Lemon herb chicken with warm greens</h2>
+          <p class="dek" data-description>A bright, one-pan dinner with crisp-edged potatoes, tender chicken and a little lemon to finish.</p>
+          <div class="meta-row"><span class="meta-pill" data-time>35 min</span><span class="meta-pill" data-servings>Serves 2</span><span class="meta-pill" data-level>Easy</span></div>
+          <div class="button-row">
+            <a class="button" href="#make-it">Let’s make it <span aria-hidden="true">↓</span></a>
+            <button class="button button-secondary" type="button" data-preview-error>Preview connection error</button>
+          </div>
+        </div>
+      </div>
+      <div class="editorial-details" id="make-it">
+        <section class="recipe-copy" aria-labelledby="journal-ingredients">
+          <p class="eyebrow">A short list, a good meal</p>
+          <h3 id="journal-ingredients">Ingredients</h3>
+          <p>Tick the ingredients you have. The list below updates when you’re ready.</p>
+          <ul class="check-list" data-ingredients></ul>
+          <button class="button button-secondary" type="button" data-shopping-button>Build my shopping list</button>
+          <section class="shopping-panel" data-shopping-panel aria-labelledby="journal-list-heading" hidden>
+            <h3 id="journal-list-heading">Your shopping list</h3>
+            <p class="shopping-empty" data-shopping-empty hidden>You’re all set — no shopping needed.</p>
+            <ul data-shopping-list></ul>
+          </section>
+        </section>
+        <section class="recipe-copy" aria-labelledby="journal-method">
+          <p class="eyebrow">Take it one step at a time</p>
+          <h3 id="journal-method">Method</h3>
+          <ol class="step-list" data-steps>
+            <li>Heat the oven to 220°C. Toss potatoes with olive oil, salt and pepper; roast for 15 minutes.</li>
+            <li>Add seasoned chicken and thyme to the pan. Roast until cooked through, about 18 minutes.</li>
+            <li>Stir green beans through for the final 8 minutes. Finish with lemon zest and juice.</li>
+          </ol>
+        </section>
+      </div>
+    </article>
+    <footer class="page-footer">Sample recipe data · No list is sent or saved. <a href="index.html">Compare another concept</a></footer>
+  </main>
+  <script src="mockups.js" defer></script>
+</body>
+</html>

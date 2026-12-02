@@ -13,6 +13,7 @@ export interface MealDetail {
   strMeal: string;
   strMealThumb: string;
   strInstructions: string;
+  strCategory?: string;
   strIngredient1?: string;
   strMeasure1?: string;
   strIngredient2?: string;

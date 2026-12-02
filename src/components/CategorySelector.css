@@ -1,20 +1,15 @@
-.dropdown {
-  background-color: rgb(183, 183, 181);
-  margin: 1em;
-  padding: 1em;
-  border-style: solid;
-  border-color: black;
-  display: inline-block;
+.field-wrap { min-width: 0; }
+.field-label { display: block; margin-bottom: 7px; color: #294d38; font-size: .95rem; font-weight: 750; }
+.category-select {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 2px solid #6f8e76;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.02rem;
 }
-
-.dropdown label {
-  font-size: 2em;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.dropdown select {
-  font-size: 1em;
-  font-family: Arial, Helvetica, sans-serif;
-  padding: 0.5em;
-  margin-top: 0.5em;
-}
+.category-select:disabled { color: var(--muted); }
+.category-error { margin: 8px 0 10px; color: #9c3025; font-size: .9rem; line-height: 1.5; }
+.category-retry { min-height: 42px; }
