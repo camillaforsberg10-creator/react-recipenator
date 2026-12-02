@@ -1,0 +1,20 @@
+.dropdown {
+  background-color: rgb(183, 183, 181);
+  margin: 1em;
+  padding: 1em;
+  border-style: solid;
+  border-color: black;
+  display: inline-block;
+}
+
+.dropdown label {
+  font-size: 2em;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.dropdown select {
+  font-size: 1em;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0.5em;
+  margin-top: 0.5em;
+}
